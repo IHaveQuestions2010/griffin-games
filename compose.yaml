@@ -3,12 +3,45 @@ services:
     container_name: griffin-games-website
     build:
       context: .
-      dockerfile: app/Dockerfile
+      dockerfile: web/Dockerfile
     image: griffin-games-website:latest
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
     ports:
-      - "6769:6769"
+      - "127.0.0.1:6769:6769"
+    depends_on:
+      db:
+        condition: service_healthy
   
   db:
     image: postgres:latest
+    container_name: griffin-games-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password 
+    secrets:
+      - postgres_password
+    volumes:
+      - ./db/pgdata:/var/lib/postgresql/
+      - ./db/postgresql.conf:/etc/postgresql.conf
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  db:
+
+secrets:
+  postgres_password:
+    file: .secrets/postgres_password

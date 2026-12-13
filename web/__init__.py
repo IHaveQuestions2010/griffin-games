@@ -2,6 +2,7 @@ import os
 from flask import Flask
 
 from .config import config_map
+from .extensions import db
 
 def create_app(config_name=None):
     app = Flask(__name__)
@@ -12,6 +13,8 @@ def create_app(config_name=None):
 
     auth = app.config["AUTH"]
     auth.init_app(app)
+
+    db.init_app(app)
 
     from .blueprints.main import bp as main_bp
     from .blueprints.admin import bp as admin_bp
