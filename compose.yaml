@@ -1,0 +1,14 @@
+services:
+  website:
+    container_name: griffin-games-website
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: griffin-games-website:latest
+    ports:
+      - "6769:6769"
+  
+  db:
+    image: postgres:latest
+    ports:
+      - "5432:5432"

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Griffin Games</title>
+    <style>
+        @import url({{ url_for("static", filename="toolstyle.css") }}) layer(toolstyle);
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/admin">admin</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>
