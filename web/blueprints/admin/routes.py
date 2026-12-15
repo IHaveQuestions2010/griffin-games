@@ -1,10 +1,8 @@
 from flask import render_template
+from ...auth import auth
 from . import bp
-from ...decorators import login_required
 
 @bp.route("/")
-@login_required
+@auth.login_required
 def index(*, context):
-    print("HELLO")
-    print(context)
-    return render_template("admin/index.html", context=context)
+    return render_template("admin/index.html", user=context["user"])

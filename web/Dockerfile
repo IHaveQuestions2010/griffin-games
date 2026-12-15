@@ -8,6 +8,8 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     --mount=type=bind,source=web/requirements.txt,target=tmp/requirements.txt \
     python -m pip install -r tmp/requirements.txt gunicorn
 
+ENV AM_I_A_DOCKER_CONTIANER=Yes
+
 COPY web /app/app
 
 CMD ["gunicorn", "app.wsgi:app", "--bind", "0.0.0.0:6769"]

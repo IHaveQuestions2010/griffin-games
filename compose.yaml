@@ -8,9 +8,9 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
     secrets:
       - postgres_password
+      - microsoft_client_secret
     ports:
       - "127.0.0.1:6769:6769"
     depends_on:
@@ -44,4 +44,6 @@ volumes:
 
 secrets:
   postgres_password:
-    file: .secrets/postgres_password
+    file: ./.secrets/postgres_password
+  microsoft_client_secret:
+    file: ./.secrets/microsoft_client_secret

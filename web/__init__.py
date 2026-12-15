@@ -3,6 +3,7 @@ from flask import Flask
 
 from .config import config_map
 from .extensions import db
+from .auth import auth
 
 def create_app(config_name=None):
     app = Flask(__name__)
@@ -11,7 +12,6 @@ def create_app(config_name=None):
     config_class = config_map[config_name]
     app.config.from_object(config_class)
 
-    auth = app.config["AUTH"]
     auth.init_app(app)
 
     db.init_app(app)
