@@ -1,7 +1,7 @@
-from flask import jsonify, render_template
-from ...extensions import db
-from ...models import User
+from flask import render_template
+
 from . import bp
+
 
 @bp.route("/")
 def index():

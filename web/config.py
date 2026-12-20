@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from identity.flask import Auth
+
 from get_docker_secret import get_docker_secret
 
 basedir = Path(__file__).resolve().parent.parent
@@ -8,10 +8,11 @@ basedir = Path(__file__).resolve().parent.parent
 
 class Config:
     """Default config. The other configs build on it."""
+
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-do-not-use-in-prod")
     if os.getenv("AM_I_A_DOCKER_CONTIANER", "No") == "Yes":
         DB_HOSTNAME = os.getenv("DB_HOSTNAME")
-        POSTGRES_PASSWORD = get_docker_secret('postgres_password')
+        POSTGRES_PASSWORD = get_docker_secret("postgres_password")
     else:
         DB_HOSTNAME = "localhost"
         POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")

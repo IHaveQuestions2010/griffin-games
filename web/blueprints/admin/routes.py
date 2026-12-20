@@ -1,8 +1,8 @@
-from flask import render_template, redirect, url_for, flash, current_app
-from ...auth import auth, admin_required
-from ...extensions import db
-from ...models import User
+from flask import render_template
+
+from ...auth import admin_required
 from . import bp
+
 
 @bp.route("/")
 @admin_required
