@@ -1,8 +1,95 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>Admin Page</h2>
-    <p>User: {{ user }}</p>
+<h2>Admin Page</h2>
 
-    <a href="{{ url_for('identity.logout') }}">Logout</a>
+<a href="{{ url_for('identity.logout') }}">Logout</a>
+
+<form id="addUsersBulk" enctype="multipart/form-data">
+    <label for="fileUpload">Upload file</label>
+    <input type="file" id="fileUpload" name="file">
+    <input type="submit">
+</form>
+
+<form id="addUsersForm">
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="userName" placeholder="Alice Bobsson" required>
+    <label for="class">Class</label>
+    <input type="text" id="class" name="userClass" placeholder="te25" required>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="userEmail" placeholder="ab@example.com" required>
+    <input type="submit">
+</form>
+
+<dialog id="dialogBox">
+    <h2>Waiting for server response</h2>
+    <p>The request has been sent. A response should come in a couple of seconds...</p>
+</dialog>
+{% endblock %}
+
+{% block script %}
+<script>
+    const addUsersForm = document.querySelector("#addUsersForm");
+    const addUsersBulk = document.querySelector("#addUsersBulk");
+    const dialogBox = document.querySelector("#dialogBox");
+
+    addUsersForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        dialogBox.showModal();
+
+        await fetch("{{ url_for('api.addUsers') }}", {
+            method: 'POST',
+            body: formData
+        }).then(async response => {
+            if(!response.ok) {
+                console.error(response);
+                dialogBox.innerHTML = `
+                <h2>An error occured!</h2> \
+                <p>Check console for details.</p> \
+                <button class="close">Close</button> \
+                `;
+                return;
+            }
+            const result = await response.json();
+            dialogBox.innerHTML = `
+            <h2>Success!</h2> \
+            <p>Added ${result["userName"]} with email ${result["userEmail"]} to database.</p> \
+            <button class="close">Close</button> \
+            `;
+        });
+        document.querySelector("dialog button.close").addEventListener("click", event => {
+            event.target.parentElement.close();
+        });
+    });
+
+    addUsersBulk.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        dialogBox.showModal();
+
+        await fetch("{{ url_for('api.addUsersBulk') }}", {
+            method: 'POST',
+            body: formData
+        }).then(async response => {
+            if(!response.ok) {
+                console.error(response);
+                dialogBox.innerHTML = `
+                <h2>An error occured!</h2> \
+                <p>Check console for details.</p> \
+                <button class="close">Close</button> \
+                `;
+                return;
+            }
+            dialogBox.innerHTML = `
+                <h2>Success!</h2> \
+                <p>Added users to database.</p> \
+                <button class="close">Close</button> \
+                `;
+        });
+        document.querySelector("dialog button.close").addEventListener("click", event => {
+            event.target.parentElement.close();
+        });
+    });
+</script>
 {% endblock %}

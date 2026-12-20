@@ -8,6 +8,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_DB: ${POSTGRES_DB}
+      DB_HOSTNAME: db
     secrets:
       - postgres_password
       - microsoft_client_secret
