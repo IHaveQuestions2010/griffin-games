@@ -1,15 +1,13 @@
-FROM python:3.15-slim
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+COPY web/pyproject.toml web/uv.lock ./
+RUN uv sync --frozen \
+    && uv pip install --python /app/.venv/bin/python gunicorn
 
-RUN --mount=type=cache,target=/root/.cache/pip \
-    --mount=type=bind,source=web/requirements.txt,target=tmp/requirements.txt \
-    python -m pip install -r tmp/requirements.txt gunicorn
+COPY web/ /app/web/
 
 ENV AM_I_A_DOCKER_CONTIANER=Yes
 
-COPY web /app/app
-
-CMD ["gunicorn", "app.wsgi:app", "--bind", "0.0.0.0:6769"]
+CMD ["uv", "run", "gunicorn", "web.wsgi:app", "--bind", "0.0.0.0:6769"]
