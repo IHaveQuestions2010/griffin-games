@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -21,7 +22,7 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
     SESSION_TYPE = "filesystem"
-    ADMINS = ["ihavequestions2010@gmail.com"]
+    ADMINS = json.loads(os.getenv("ADMINS"))
 
 
 class DevelopmentConfig(Config):
