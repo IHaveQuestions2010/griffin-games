@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block style %}
+<style>
+    .user-overview-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        height: 100%;
+        min-height: 0;
+        padding-inline: 2rem;
+    }
+
+    .user-adder {
+        display: grid;
+        place-items: center;
+    }
+
+    .user-list {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        min-height: 0;
+        min-width: 0;
+        padding-inline: 2rem;
+    }
+
+    .user-table-scroll {
+        flex: 1 1 0;
+        min-height: 0;
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        overflow: auto;
+
+        thead {
+            background-color: #1a1a1a;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: #1a1a1a;
+        }
+
+        td, th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td:not(:last-child), th:not(:last-child) {
+            border-right: 1px solid var(--background-color);
+        }
+
+        table {
+            width: max-content;
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+
+        tbody tr:nth-child(2n){
+            background-color: rgba(130,130,170,0.1);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .user-overview-wrapper {
+            height: auto;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .user-table-scroll {
+            flex: 0 0 auto;
+            min-height: auto;
+            overflow-y: visible;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content%}
+    <div class="user-overview-wrapper">
+        <div class="user-adder">
+            method to add users
+        </div>
+        <div class="user-list">
+            <div class="user-table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.full_name }}</td>
+                            <td>{{ user.attending_class }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ "Taken" if user.out_of_the_game else "Not taken" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+{% endblock %}

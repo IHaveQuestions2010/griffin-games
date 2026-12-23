@@ -1,17 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Griffin Games</title>
     <style>
-        @import url({{ url_for("static", filename="toolstyle.css") }}) layer(toolstyle);
+        @import url({{ url_for("static", filename="toolstyle.css")}}) layer(toolstyle);
+        
+        @layer base-layout {
+            html
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .flex-wrapper {
+                height: 100vh;
+                height: 100dvh;
+                display: flex;
+                justify-content: center;
+                flex-direction: column;
+                overflow: hidden;
+            }
+
+            .main-content {
+                flex: 1 1 0;
+                min-height: 0;
+                width: 100%;
+                max-width: none;
+                padding-block: 1rem;
+                box-sizing: border-box;
+                overflow-y: auto;
+            }
+
+            .flex-header {
+                display: flex;
+                align-items: center;
+                position: relative;
+                flex-shrink: 0;
+                background-color: var(--background-color-alt);
+                height: 3rem;
+                padding: 1rem;
+
+                border-bottom-style: solid;
+                border-bottom-color: #ddd;
+                @media (prefers-color-scheme: dark) {
+                    border-bottom-color: #444;
+                }
+            }
+
+            .flex-header h1 {
+                position: absolute;
+                left: 50%;
+                margin: 0;
+                transform: translateX(-50%);
+            }
+
+            .flex-footer {
+                flex-shrink: 0;
+                background-color: var(--background-color-alt);
+                padding: 1rem;
+
+                border-top-style: solid;
+                border-top-color: #ddd;
+                @media (prefers-color-scheme: dark) {
+                    border-top-color: #444;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .flex-wrapper {
+                    height: auto;
+                    min-height: 100vh;
+                    min-height: 100dvh;
+                    overflow: visible;
+                }
+
+                .main-content {
+                    flex: 1 0 auto;
+                    min-height: auto;
+                    overflow: visible;
+                }
+
+                .flex-header {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+                }
+            }
+        }
     </style>
+    {% block style %}{% endblock %}
 </head>
+
 <body>
-    <h1>Welcome to My Website</h1>
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/admin">admin</a>
-    </nav>
-    {% block content %}{% endblock %}
+    <div class="flex-wrapper">
+        <header class="flex-header">
+            <h1>Griffin Games</h1>
+            {% if user == None %}
+                <a href="{{ url_for('main.login') }}">Log In</a>
+            {% else %}
+                <a href="{{ url_for('identity.logout') }}">Log Out</a>
+            {% endif %}
+        </header>
+        <main class="main-content">{% block content %}{% endblock %}</main>
+        <footer class="flex-footer">Griffin Games
+            <script>document.write(new Date().getFullYear())</script>
+        </footer>
+        {% block script %}{% endblock %}
+    </div>
 </body>
+
 </html>
